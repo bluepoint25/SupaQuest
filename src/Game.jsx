@@ -66,8 +66,8 @@ function AuthScreen() {
         </div>
         <h1>Supa<span>Quest</span></h1>
         <p className="tagline">
-          Aprende <b>Supabase</b> y <b>Vercel</b> jugando. Lecciones de 2 minutos, XP, medallas,
-          certificados y un <b>Top Global</b> en vivo.
+          Imagínate aprender y jugar al mismo tiempo… <b>eso es SupaQuest</b>.
+          <br />¡Aprende <b>Supabase</b> y <b>Vercel</b> con diversión! 🎉
         </p>
         <div className="pills">
           <span>🐘 Postgres</span><span>🔐 Auth</span><span>🛡️ RLS</span><span>🗂️ Storage</span>
