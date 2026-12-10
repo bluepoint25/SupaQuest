@@ -256,20 +256,19 @@ h1, h2, h3 { margin: 0 0 .4em; }
   .streak { display: none; }
 }
 
-/* ---------- Camino con casitas ---------- */
-.trail { position: relative; display: flex; flex-direction: column; gap: 46px; padding: 12px 0 40px; }
-.road { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; overflow: visible; }
-.trail .node { position: relative; z-index: 1; }
-.trail .label { background: rgba(255, 250, 244, .9); padding: 6px 12px; border-radius: 12px; box-shadow: 0 2px 8px rgba(90, 58, 46, .08); }
-.deco { position: absolute; top: 50%; transform: translateY(-58%); display: flex; align-items: flex-end; gap: 2px; z-index: 0; pointer-events: none; }
-.deco-right { right: 0; }
-.deco-left { left: 0; flex-direction: row-reverse; }
-.bubble.locked .ic { filter: saturate(.7); }
-@media (max-width: 860px) {
-  .trail { gap: 38px; }
-  .deco svg { width: 44px; height: 44px; }
-  .deco-left { left: -6px; }
-}
+/* ---------- Mapa de mundo ---------- */
+.worldmap { position: relative; width: 100%; max-width: 520px; margin: 18px auto 30px; aspect-ratio: 400 / 1000; }
+.worldmap-bg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 22px; box-shadow: 0 10px 30px rgba(90, 58, 46, .18); }
+.spot { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; z-index: 1; }
+.spot .bubble { width: 62px; height: 62px; }
+.spot .bubble .ic { font-size: 26px; }
+.spot .label { position: absolute; top: calc(100% + 4px); white-space: nowrap; text-align: center; background: rgba(255, 250, 244, .95); border: 2px solid #5A3A2E; border-radius: 10px; padding: 2px 9px; box-shadow: 0 3px 0 rgba(90, 58, 46, .25); }
+.spot .label b { font-size: 12.5px; display: block; }
+.spot .label small { font-size: 10.5px; }
+.spot.current .bubble { animation: spot-bounce 1.4s ease-in-out infinite; box-shadow: 0 0 0 6px rgba(249, 213, 110, .55), 0 5px 0 rgba(90, 58, 46, .35); }
+@keyframes spot-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @media (max-width: 560px) {
-  .deco-right { display: none; }
+  .spot .bubble { width: 50px; height: 50px; }
+  .spot .bubble .ic { font-size: 21px; }
+  .spot .label b { font-size: 11px; }
 }
