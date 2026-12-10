@@ -219,11 +219,11 @@ h1, h2, h3 { margin: 0 0 .4em; }
 }
 .buddy { display: flex; align-items: flex-end; gap: 12px; margin-top: 24px; }
 .buddy-chat { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.buddy-msgs { display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; }
+.buddy-msgs { display: flex; flex-direction: column; gap: 6px; }
 .msg-b { max-width: 90%; animation: msgin .25s ease-out; }
 .msg-b.supi { align-self: flex-start; padding: 8px 12px; font-size: 14px; border-color: #2c5e47; }
 .msg-b.me { align-self: flex-end; background: #13243a; border: 2px solid #1f4f87; border-radius: 16px; padding: 6px 12px; font-size: 13px; }
-@keyframes msgin { from { opacity: 0; transform: translateY(6px) } }
+@keyframes msgin { from { transform: translateY(6px) scale(.97) } }
 .buddy-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .buddy-actions .chip { font-weight: 800; font-size: 14px; padding: 8px 12px; }
 .opt.gone { opacity: .2; text-decoration: line-through; box-shadow: none; }

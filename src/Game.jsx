@@ -227,7 +227,7 @@ function Lesson({ unit, onExit, onFinish }) {
 
   const canCheck = q.type === 'order' ? order.length === q.items.length : pick !== null
 
-  const say = (text, who = 'supi') => setChat((c) => [...c.slice(-5), { from: who, text }])
+  const say = (text, who = 'supi') => setChat((c) => [...c.slice(-2), { from: who, text }])
 
   const askHint = () => {
     setUsedHint(true)
