@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import Walker from './Walker'
+import { musicEnabled, setMusicEnabled, startMusic, stopMusic } from './music'
 import WorldMap, { SPOTS, W as MAP_W, H as MAP_H } from './WorldMap'
 import confetti from 'canvas-confetti'
 import { supabase } from './supabase'
@@ -104,6 +106,26 @@ function Home({ session }) {
   const [result, setResult] = useState(null)
   const [cert, setCert] = useState(null)
   const [party, setParty] = useState(0) // cada etapa completada lanza serpentinas
+  const [music, setMusic] = useState(musicEnabled())
+
+  // Música al entrar. Si el navegador bloquea el audio, arranca con el primer clic/tecla.
+  useEffect(() => {
+    if (!music) return
+    startMusic()
+    const kick = () => startMusic()
+    window.addEventListener('pointerdown', kick, { once: true })
+    window.addEventListener('keydown', kick, { once: true })
+    return () => {
+      window.removeEventListener('pointerdown', kick)
+      window.removeEventListener('keydown', kick)
+      stopMusic()
+    }
+  }, [music])
+
+  const toggleMusic = () => {
+    setMusicEnabled(!music)
+    setMusic(!music)
+  }
 
   const load = useCallback(async () => {
     const [p, c, m] = await Promise.all([
@@ -147,6 +169,14 @@ function Home({ session }) {
           <span title="Racha">🔥 {profile.streak}</span>
           <span title="XP">💎 {profile.xp} XP</span>
           <span className="me">{profile.avatar} {profile.username}</span>
+          <button
+            className={`music-btn ${music ? '' : 'off'}`}
+            onClick={toggleMusic}
+            title={music ? 'Silenciar música' : 'Activar música'}
+            aria-label={music ? 'Silenciar música' : 'Activar música'}
+          >
+            {music ? '🔊' : '🔇'}
+          </button>
         </div>
       </header>
 
@@ -185,6 +215,7 @@ function Path({ done, onStart }) {
       </div>
       <div className="worldmap">
         <WorldMap done={UNITS.map((u) => done[u.id] !== undefined)} />
+        <Walker cur={Math.min(completed, UNITS.length - 1)} />
         {UNITS.map((u, i) => {
           const unlocked = i === 0 || done[UNITS[i - 1].id] !== undefined
           const best = done[u.id]

@@ -159,3 +159,15 @@ export default function WorldMap({ done }) {
     </svg>
   )
 }
+
+// Punto sobre la curva entre dos etapas (misma curva que dibuja seg()).
+export function pointOn(a, b, t) {
+  const dy = b.y - a.y
+  const p1 = { x: a.x, y: a.y + dy * 0.6 }
+  const p2 = { x: b.x, y: b.y - dy * 0.6 }
+  const u = 1 - t
+  return {
+    x: u * u * u * a.x + 3 * u * u * t * p1.x + 3 * u * t * t * p2.x + t * t * t * b.x,
+    y: u * u * u * a.y + 3 * u * u * t * p1.y + 3 * u * t * t * p2.y + t * t * t * b.y,
+  }
+}
