@@ -38,7 +38,7 @@ export default function Road({ containerRef, bubbleRefs, done }) {
     if (!el) return
     const measure = () => {
       const box = el.getBoundingClientRect()
-      const pts = bubbleRefs.current.filter(Boolean).map((b) => {
+      const pts = [...el.querySelectorAll('.bubble')].map((b) => {
         const r = b.getBoundingClientRect()
         return { x: r.left - box.left + r.width / 2, y: r.top - box.top + r.height / 2 }
       })
