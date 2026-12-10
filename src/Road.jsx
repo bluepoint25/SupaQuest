@@ -45,9 +45,15 @@ export default function Road({ containerRef, bubbleRefs, done }) {
       setGeo({ w: box.width, h: box.height, pts })
     }
     measure()
+    const raf = requestAnimationFrame(measure)
+    const t = setTimeout(measure, 400) // por si cargan fuentes y cambia el layout
     const ro = new ResizeObserver(measure)
     ro.observe(el)
-    return () => ro.disconnect()
+    return () => {
+      cancelAnimationFrame(raf)
+      clearTimeout(t)
+      ro.disconnect()
+    }
   }, [containerRef, bubbleRefs])
 
   const { w, h, pts } = geo

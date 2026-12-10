@@ -186,7 +186,6 @@ function Path({ done, onStart }) {
         <div className="bar"><div style={{ width: `${(completed / UNITS.length) * 100}%` }} /></div>
       </div>
       <div className="trail" ref={trailRef}>
-      <Road containerRef={trailRef} bubbleRefs={bubbleRefs} done={UNITS.map((u) => done[u.id] !== undefined)} />
       {UNITS.map((u, i) => {
         const unlocked = i === 0 || done[UNITS[i - 1].id] !== undefined
         const best = done[u.id]
@@ -216,6 +215,7 @@ function Path({ done, onStart }) {
           </div>
         )
       })}
+      <Road containerRef={trailRef} bubbleRefs={bubbleRefs} done={UNITS.map((u) => done[u.id] !== undefined)} />
       </div>
     </div>
   )
