@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import confetti from 'canvas-confetti'
 import { supabase } from './supabase'
 import { UNITS, ALL_MEDALS, CERTIFICATES } from './lessons'
+import { HINTS, CHEERS, COMFORT, pick as pick_ } from './hints'
+import Supi from './Supi'
 
 const AVATARS = ['🦖', '🦊', '🐙', '🐼', '🦄', '🐸', '🤖', '👾', '🐧', '🦉']
 const MAX_HEARTS = 3
@@ -28,7 +30,7 @@ export default function Game() {
     return () => sub.subscription.unsubscribe()
   }, [])
 
-  if (!ready) return <div className="center"><div className="mascot bounce">⚡</div></div>
+  if (!ready) return <div className="center"><Supi className="bounce" /></div>
   return session ? <Home session={session} /> : <AuthScreen />
 }
 
@@ -57,7 +59,10 @@ function AuthScreen() {
   return (
     <div className="landing">
       <div className="hero">
-        <div className="mascot bounce">⚡</div>
+        <div className="hero-supi">
+          <Supi size={120} className="bounce" />
+          <div className="speech">¡Hola! Soy <b>Supi</b> 👋 Te acompaño en cada lección y te doy pistas si te trabas.</div>
+        </div>
         <h1>Supa<span>Quest</span></h1>
         <p className="tagline">
           Aprende <b>Supabase</b> y <b>Vercel</b> jugando. Lecciones de 2 minutos, XP, medallas,
@@ -126,14 +131,14 @@ function Home({ session }) {
     load()
   }
 
-  if (!profile) return <div className="center"><div className="mascot bounce">⚡</div></div>
+  if (!profile) return <div className="center"><Supi className="bounce" /></div>
 
   if (lesson) return <Lesson unit={lesson} onExit={() => setLesson(null)} onFinish={finishLesson} />
 
   return (
     <div className="app">
       <header className="top">
-        <div className="brand">⚡ Supa<span>Quest</span></div>
+        <div className="brand"><Supi size={40} /> Supa<span>Quest</span></div>
         <div className="stats">
           <span title="Racha">🔥 {profile.streak}</span>
           <span title="XP">💎 {profile.xp} XP</span>
@@ -211,15 +216,48 @@ function Lesson({ unit, onExit, onFinish }) {
   const [status, setStatus] = useState(null) // null | 'ok' | 'bad'
   const [failed, setFailed] = useState(false)
   const [sending, setSending] = useState(false)
+  const [hidden, setHidden] = useState([]) // opciones eliminadas por Supi
+  const [chat, setChat] = useState([{ from: 'supi', text: `¡Vamos con ${unit.title}! Si te trabas, pídeme ayuda 👇` }])
+  const [mood, setMood] = useState('happy')
+  const [usedHint, setUsedHint] = useState(false)
+  const [usedCut, setUsedCut] = useState(false)
 
   const q = questions[idx]
   const pool = useMemo(() => (q.type === 'order' ? shuffle(q.items) : []), [q])
 
   const canCheck = q.type === 'order' ? order.length === q.items.length : pick !== null
 
+  const say = (text, who = 'supi') => setChat((c) => [...c.slice(-5), { from: who, text }])
+
+  const askHint = () => {
+    setUsedHint(true)
+    setMood('think')
+    say('💡 ¿Me das una pista?', 'me')
+    setTimeout(() => say(HINTS[unit.id]?.[idx] || q.tip), 350)
+  }
+
+  const askCut = () => {
+    setUsedCut(true)
+    setMood('wow')
+    if (q.type === 'order') {
+      say('🧩 ¿Cuál es el primer paso?', 'me')
+      setOrder([q.items[0]])
+      setTimeout(() => say(`El primer paso es "${q.items[0]}". ¡Ahora ordena el resto!`), 350)
+      return
+    }
+    say('✂️ ¡Quita dos opciones malas!', 'me')
+    const wrong = q.options.map((_, i) => i).filter((i) => i !== q.answer)
+    const cut = shuffle(wrong).slice(0, 2)
+    setHidden(cut)
+    if (cut.includes(pick)) setPick(null)
+    setTimeout(() => say('¡Listo! Taché dos opciones. Ahora es 50/50 🎯'), 350)
+  }
+
   const check = () => {
     const ok = q.type === 'order' ? order.every((it, i) => it === q.items[i]) : pick === q.answer
     setStatus(ok ? 'ok' : 'bad')
+    setMood(ok ? 'happy' : 'sad')
+    say(ok ? pick_(CHEERS) : pick_(COMFORT))
     if (ok) setCorrect((c) => c + 1)
     else setHearts((h) => h - 1)
   }
@@ -235,14 +273,19 @@ function Lesson({ unit, onExit, onFinish }) {
     setPick(null)
     setOrder([])
     setStatus(null)
+    setHidden([])
+    setUsedHint(false)
+    setUsedCut(false)
+    setMood('happy')
+    say(`Pregunta ${idx + 2} de ${questions.length}. ¡Tú puedes! 💪`)
   }
 
   if (failed) {
     return (
       <div className="lesson center col">
-        <div className="mascot">💔</div>
+        <Supi mood="sad" size={120} />
         <h2>¡Sin vidas!</h2>
-        <p>Cada error enseña. Vuelve a intentarlo, ya sabes más que antes.</p>
+        <p>Supi dice: cada error enseña. Vuelve a intentarlo, ya sabes más que antes 💚</p>
         <button className="btn primary" onClick={onExit}>Volver al camino</button>
       </div>
     )
@@ -276,8 +319,8 @@ function Lesson({ unit, onExit, onFinish }) {
             {q.options.map((o, i) => (
               <button
                 key={o}
-                disabled={!!status}
-                className={`opt ${pick === i ? 'sel' : ''} ${status && i === q.answer ? 'right' : ''} ${status === 'bad' && pick === i ? 'wrong' : ''} ${q.type === 'code' ? 'mono' : ''}`}
+                disabled={!!status || hidden.includes(i)}
+                className={`opt ${hidden.includes(i) ? 'gone' : ''} ${pick === i ? 'sel' : ''} ${status && i === q.answer ? 'right' : ''} ${status === 'bad' && pick === i ? 'wrong' : ''} ${q.type === 'code' ? 'mono' : ''}`}
                 onClick={() => setPick(i)}
               >
                 {o}
@@ -306,6 +349,25 @@ function Lesson({ unit, onExit, onFinish }) {
             {status === 'bad' && <p className="solution">Orden correcto: {q.items.join(' → ')}</p>}
           </>
         )}
+
+        <div className="buddy">
+          <Supi mood={mood} size={84} className={mood === 'happy' && status === 'ok' ? 'bounce' : ''} />
+          <div className="buddy-chat">
+            <div className="buddy-msgs">
+              {chat.map((m, i) => (
+                <div key={i} className={`msg-b ${m.from}`}>{m.text}</div>
+              ))}
+            </div>
+            {!status && (
+              <div className="buddy-actions">
+                <button className="chip" disabled={usedHint} onClick={askHint}>💡 Pista</button>
+                <button className="chip" disabled={usedCut} onClick={askCut}>
+                  {q.type === 'order' ? '🧩 Primer paso' : '✂️ Quitar 2'}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
 
       <div className={`footer ${status || ''}`}>
@@ -333,7 +395,7 @@ function ResultModal({ result, onClose, onTop }) {
   return (
     <div className="modal" onClick={onClose}>
       <div className="card result" onClick={(e) => e.stopPropagation()}>
-        <div className="mascot bounce">{result.correct === result.total ? '🏆' : '🎉'}</div>
+        <Supi mood="wow" size={110} className="bounce" />
         <h2>¡Lección completada!</h2>
         <p>{result.unit.title}: {result.correct}/{result.total} correctas</p>
         <div className="result-stats">
