@@ -4,6 +4,7 @@ import { supabase } from './supabase'
 import { UNITS, ALL_MEDALS, CERTIFICATES } from './lessons'
 import { HINTS, CHEERS, COMFORT, pick as pick_ } from './hints'
 import Supi from './Supi'
+import Streamers, { PALETTE } from './Streamers'
 
 const AVATARS = ['🦖', '🦊', '🐙', '🐼', '🦄', '🐸', '🤖', '👾', '🐧', '🦉']
 const MAX_HEARTS = 3
@@ -101,6 +102,7 @@ function Home({ session }) {
   const [lesson, setLesson] = useState(null)
   const [result, setResult] = useState(null)
   const [cert, setCert] = useState(null)
+  const [party, setParty] = useState(0) // cada etapa completada lanza serpentinas
 
   const load = useCallback(async () => {
     const [p, c, m] = await Promise.all([
@@ -127,7 +129,8 @@ function Home({ session }) {
     setLesson(null)
     if (error) return alert(error.message)
     setResult({ unit, correct, total, ...data })
-    if (correct >= total - 1) confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 } })
+    setParty((n) => n + 1)
+    confetti({ particleCount: correct >= total - 1 ? 160 : 80, spread: 90, origin: { y: 0.6 }, colors: PALETTE })
     load()
   }
 
@@ -162,6 +165,7 @@ function Home({ session }) {
 
       {result && <ResultModal result={result} onClose={() => setResult(null)} onTop={() => { setResult(null); setTab('top') }} />}
       {cert && <Certificate cert={cert} profile={profile} onClose={() => setCert(null)} />}
+      {party > 0 && <Streamers key={party} />}
     </div>
   )
 }
@@ -310,7 +314,7 @@ function Lesson({ unit, onExit, onFinish }) {
       </div>
 
       <div className="q">
-        <div className="unit-tag" style={{ color: unit.color }}>{unit.icon} {unit.title}</div>
+        <div className="unit-tag">{unit.icon} {unit.title}</div>
         <h2>{q.prompt}</h2>
         {q.type === 'code' && renderCode()}
 

@@ -7,7 +7,7 @@ export const UNITS = [
     id: 'db',
     title: 'Postgres: tus datos',
     icon: '🐘',
-    color: '#3ecf8e',
+    color: '#A173B7',
     medal: { id: 'medal_db', name: 'Domador de Tablas', icon: '🐘' },
     questions: [
       {
@@ -59,7 +59,7 @@ export const UNITS = [
     id: 'auth',
     title: 'Auth: quién eres',
     icon: '🔐',
-    color: '#a78bfa',
+    color: '#C6A7E3',
     medal: { id: 'medal_auth', name: 'Guardián de la Puerta', icon: '🔐' },
     questions: [
       {
@@ -109,7 +109,7 @@ export const UNITS = [
     id: 'rls',
     title: 'RLS: seguridad por fila',
     icon: '🛡️',
-    color: '#f59e0b',
+    color: '#8c5fa3',
     medal: { id: 'medal_rls', name: 'Escudo de Filas', icon: '🛡️' },
     questions: [
       {
@@ -160,7 +160,7 @@ export const UNITS = [
     id: 'storage',
     title: 'Storage: archivos',
     icon: '🗂️',
-    color: '#38bdf8',
+    color: '#d8bdf0',
     medal: { id: 'medal_storage', name: 'Guardián del Bucket', icon: '🗂️' },
     questions: [
       {
@@ -206,7 +206,7 @@ export const UNITS = [
     id: 'realtime',
     title: 'Realtime: en vivo',
     icon: '⚡',
-    color: '#facc15',
+    color: '#b48ccb',
     medal: { id: 'medal_realtime', name: 'Rayo en Vivo', icon: '⚡' },
     questions: [
       {
@@ -260,7 +260,7 @@ export const UNITS = [
     id: 'edge',
     title: 'Edge Functions',
     icon: '🌐',
-    color: '#fb7185',
+    color: '#9a6b8e',
     medal: { id: 'medal_edge', name: 'Mago del Edge', icon: '🌐' },
     questions: [
       {
@@ -311,7 +311,7 @@ export const UNITS = [
     id: 'vercel',
     title: 'Vercel: al mundo',
     icon: '▲',
-    color: '#e5e7eb',
+    color: '#7a5246',
     medal: { id: 'medal_vercel', name: 'Lanzador de Deploys', icon: '🚀' },
     questions: [
       {
@@ -356,7 +356,7 @@ export const UNITS = [
     id: 'combo',
     title: 'Supabase + Vercel',
     icon: '🤝',
-    color: '#34d399',
+    color: '#c49a7e',
     medal: { id: 'medal_combo', name: 'Full-Stack Combo', icon: '🤝' },
     questions: [
       {
