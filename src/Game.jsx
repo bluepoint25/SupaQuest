@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import Road, { House, Tree } from './Road'
 import confetti from 'canvas-confetti'
 import { supabase } from './supabase'
 import { UNITS, ALL_MEDALS, CERTIFICATES } from './lessons'
@@ -172,6 +173,8 @@ function Home({ session }) {
 
 /* ---------------- PATH ---------------- */
 function Path({ done, onStart }) {
+  const trailRef = useRef(null)
+  const bubbleRefs = useRef([])
   const completed = UNITS.filter((u) => done[u.id] !== undefined).length
   return (
     <div className="path">
@@ -182,13 +185,21 @@ function Path({ done, onStart }) {
         </div>
         <div className="bar"><div style={{ width: `${(completed / UNITS.length) * 100}%` }} /></div>
       </div>
+      <div className="trail" ref={trailRef}>
+      <Road containerRef={trailRef} bubbleRefs={bubbleRefs} done={UNITS.map((u) => done[u.id] !== undefined)} />
       {UNITS.map((u, i) => {
         const unlocked = i === 0 || done[UNITS[i - 1].id] !== undefined
         const best = done[u.id]
         const isDone = best !== undefined
+        const side = i % 2 ? 'right' : 'left'
         return (
-          <div key={u.id} className={`node ${i % 2 ? 'right' : 'left'}`}>
+          <div key={u.id} className={`node ${side}`}>
+            <div className={`deco ${side === 'left' ? 'deco-right' : 'deco-left'}`}>
+              <House lit={isDone} roof={i % 3 === 1 ? '#5A3A2E' : i % 3 === 2 ? '#C6A7E3' : '#A173B7'} />
+              {i % 2 === 0 && <Tree />}
+            </div>
             <button
+              ref={(el) => (bubbleRefs.current[i] = el)}
               className={`bubble ${isDone ? 'done' : ''} ${unlocked ? '' : 'locked'}`}
               style={{ '--c': u.color }}
               disabled={!unlocked}
@@ -205,6 +216,7 @@ function Path({ done, onStart }) {
           </div>
         )
       })}
+      </div>
     </div>
   )
 }

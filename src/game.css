@@ -255,3 +255,21 @@ h1, h2, h3 { margin: 0 0 .4em; }
   .progress-head { flex-direction: column; align-items: stretch; }
   .streak { display: none; }
 }
+
+/* ---------- Camino con casitas ---------- */
+.trail { position: relative; display: flex; flex-direction: column; gap: 46px; padding: 12px 0 40px; }
+.road { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; overflow: visible; }
+.trail .node { position: relative; z-index: 1; }
+.trail .label { background: rgba(255, 250, 244, .9); padding: 6px 12px; border-radius: 12px; box-shadow: 0 2px 8px rgba(90, 58, 46, .08); }
+.deco { position: absolute; top: 50%; transform: translateY(-58%); display: flex; align-items: flex-end; gap: 2px; z-index: 0; pointer-events: none; }
+.deco-right { right: 0; }
+.deco-left { left: 0; flex-direction: row-reverse; }
+.bubble.locked .ic { filter: saturate(.7); }
+@media (max-width: 860px) {
+  .trail { gap: 38px; }
+  .deco svg { width: 44px; height: 44px; }
+  .deco-left { left: -6px; }
+}
+@media (max-width: 560px) {
+  .deco-right { display: none; }
+}
