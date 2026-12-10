@@ -34,7 +34,7 @@ export default function Walker({ cur }) {
       aria-hidden="true"
     >
       <div className="walker-body" style={{ '--face': facing }}>
-        <Supi size={46} mood={walking ? 'happy' : 'wow'} />
+        <Supi size={58} mood={walking ? 'happy' : 'wow'} />
       </div>
       <div className="walker-shadow" />
     </div>

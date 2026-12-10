@@ -274,7 +274,7 @@ h1, h2, h3 { margin: 0 0 .4em; }
 }
 
 /* ---------- Supi caminando en el mapa ---------- */
-.walker { position: absolute; z-index: 3; transform: translate(-50%, -100%); margin-top: -30px; pointer-events: none; display: flex; flex-direction: column; align-items: center; }
+.walker { position: absolute; z-index: 3; transform: translate(-50%, -100%); margin-top: -34px; pointer-events: none; display: flex; flex-direction: column; align-items: center; }
 .walker-body { transform: scaleX(var(--face, 1)); }
 .walker.walking .walker-body .supi { animation: waddle .32s ease-in-out infinite alternate; }
 .walker.idle .walker-body .supi { animation: supi-hop 1.6s ease-in-out infinite; }
